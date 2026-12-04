@@ -1,9 +1,9 @@
 import axios from "axios";
 
 const api = axios.create({
-    baseURL: process.env.NEXT_PUBLLIC_API_URL,
+    baseURL: process.env.NEXT_PUBLIC_API_URL,
     headers: {
-        "content-Type": "application/json",
+        "Content-Type": "application/json",
         Accept: "application/json",
     },
     withCredentials: true,
@@ -11,4 +11,3 @@ const api = axios.create({
 });
 
 export default api;
-
