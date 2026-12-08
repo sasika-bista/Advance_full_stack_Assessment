@@ -1,0 +1,2 @@
+php artisan install:api
+npm install axios
