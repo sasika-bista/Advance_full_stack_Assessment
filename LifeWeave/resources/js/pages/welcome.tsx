@@ -1,17 +1,23 @@
 
 import { useState } from 'react';
-import { getCurrentUser } from '@/lib/auth';
+import api from '@/lib/api';
+import { initializeCsrf } from '@/lib/auth';
 
 export default function Welcome() {
-    const [user, setUser] = useState('');
+    const [message, setMessage] = useState('');
 
-    async function testCurrentUser() {
+    async function testLogin() {
         try {
-            const data = await getCurrentUser();
+            await initializeCsrf();
 
-            setUser(JSON.stringify(data, null, 2));
+            const response = await api.post('/login', {
+                email: 'testuser1@example.com',
+                password: 'Password123',
+            });
+
+            setMessage(JSON.stringify(response.data, null, 2));
         } catch (error: any) {
-            setUser(
+            setMessage(
                 JSON.stringify(
                     error.response?.data ?? error.message,
                     null,
@@ -23,13 +29,13 @@ export default function Welcome() {
 
     return (
         <div>
-            <h1>LifeWeave - Current User Test</h1>
+            <h1>LifeWeave - Login Test</h1>
 
-            <button onClick={testCurrentUser}>
-                Get Current User
+            <button onClick={testLogin}>
+                Test Login
             </button>
 
-            <pre>{user}</pre>
+            <pre>{message}</pre>
         </div>
     );
 }
