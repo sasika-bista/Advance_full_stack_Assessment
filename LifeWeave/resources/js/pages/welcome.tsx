@@ -1,9 +1,10 @@
 import { useEffect } from 'react';
-import { testApi } from '@/lib/testApi';
-
+import { initializerCsrf } from '@/lib/auth';
 export default function Welcome() {
     useEffect(() => {
-        testApi();
+        initializerCsrf()
+        .then(() => console.log("csrf initialization successful"))
+        .catch((error) => console.log("csrf initialization failed: ",error));
     }, []);
 
     return (
