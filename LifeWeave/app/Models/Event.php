@@ -3,8 +3,47 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Event extends Model
 {
-    //
+    protected $fillable = [
+        'user_id',
+        'user_location_id',
+        'title',
+        'description',
+        'start_at',
+        'end_at',
+        'recurrence_frequency',
+        'recurrence_interval',
+        'recurrence_days',
+        'recurrence_until',
+    ];
+
+    protected function casts(): array
+    {
+        return [
+            'start_at' => 'datetime',
+            'end_at' => 'datetime',
+            'recurrence_interval' => 'integer',
+            'recurrence_days' => 'array',
+            'recurrence_until' => 'date',
+        ];
+    }
+
+    public function user(): BelongsTo
+    {
+        return $this->belongsTo(User::class);
+    }
+
+    public function userLocation(): BelongsTo
+    {
+        return $this->belongsTo(UserLocation::class);
+    }
+
+    public function occurrences(): HasMany
+    {
+        return $this->hasMany(EventOccurrence::class);
+    }
 }
