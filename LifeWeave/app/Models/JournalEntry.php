@@ -2,7 +2,7 @@
 
 namespace App\Models;
 
-
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
@@ -10,7 +10,6 @@ use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 class JournalEntry extends Model
 {
     protected $fillable = [
-       
         'title',
         'content',
         'entry_date',
@@ -23,6 +22,20 @@ class JournalEntry extends Model
             'entry_date' => 'date',
         ];
     }
+
+    // Query scopes
+
+    public function scopeRecent(Builder $query): void
+    {
+        $query->orderByDesc('entry_date');
+    }
+
+    public function scopeForDate(Builder $query, $date): void
+    {
+        $query->whereDate('entry_date', $date);
+    }
+
+    // Relationships
 
     public function user(): BelongsTo
     {

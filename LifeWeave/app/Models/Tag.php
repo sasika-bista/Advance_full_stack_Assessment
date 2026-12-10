@@ -3,7 +3,7 @@
 namespace App\Models;
 
 
-
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
@@ -11,9 +11,17 @@ use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 class Tag extends Model
 {
     protected $fillable = [
-        
         'name',
     ];
+
+    // Query scope
+
+    public function scopeOrdered(Builder $query): void
+    {
+        $query->orderBy('name');
+    }
+
+    // Relationships
 
     public function user(): BelongsTo
     {

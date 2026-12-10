@@ -2,8 +2,7 @@
 
 namespace App\Models;
 
-
-
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
@@ -27,6 +26,20 @@ class Reminder extends Model
             'is_active' => 'boolean',
         ];
     }
+
+    // Query scopes
+
+    public function scopeActive(Builder $query): void
+    {
+        $query->where('is_active', true);
+    }
+
+    public function scopeInactive(Builder $query): void
+    {
+        $query->where('is_active', false);
+    }
+
+    // Relationships
 
     public function task(): BelongsTo
     {

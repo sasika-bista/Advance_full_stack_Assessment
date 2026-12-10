@@ -2,7 +2,7 @@
 
 namespace App\Models;
 
-
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
@@ -15,6 +15,24 @@ class Location extends Model
         'latitude',
         'longitude',
     ];
+
+    // Query scopes
+
+    public function scopeWithCoordinates(Builder $query): void
+    {
+        $query->whereNotNull('latitude')
+            ->whereNotNull('longitude');
+    }
+
+    public function scopeWithoutCoordinates(Builder $query): void
+    {
+        $query->where(function (Builder $query) {
+            $query->whereNull('latitude')
+                ->orWhereNull('longitude');
+        });
+    }
+
+    // Relationships
 
     public function userLocations(): HasMany
     {

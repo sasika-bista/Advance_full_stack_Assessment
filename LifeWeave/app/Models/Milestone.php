@@ -2,8 +2,7 @@
 
 namespace App\Models;
 
-
-
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -11,7 +10,6 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 class Milestone extends Model
 {
     protected $fillable = [
-       
         'goal_id',
         'project_id',
         'title',
@@ -26,6 +24,25 @@ class Milestone extends Model
             'due_date' => 'date',
         ];
     }
+
+    // Query scopes
+
+    public function scopeNotStarted(Builder $query): void
+    {
+        $query->where('status', 'not_started');
+    }
+
+    public function scopeInProgress(Builder $query): void
+    {
+        $query->where('status', 'in_progress');
+    }
+
+    public function scopeCompleted(Builder $query): void
+    {
+        $query->where('status', 'completed');
+    }
+
+    // Relationships
 
     public function user(): BelongsTo
     {

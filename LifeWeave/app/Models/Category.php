@@ -2,8 +2,7 @@
 
 namespace App\Models;
 
-// done
-
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -11,9 +10,17 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 class Category extends Model
 {
     protected $fillable = [
-        
         'name',
     ];
+
+    // Query scope
+
+    public function scopeOrdered(Builder $query): void
+    {
+        $query->orderBy('name');
+    }
+
+    // Relationships
 
     public function user(): BelongsTo
     {

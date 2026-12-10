@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -9,7 +10,6 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 class Event extends Model
 {
     protected $fillable = [
-        
         'user_location_id',
         'title',
         'description',
@@ -31,6 +31,25 @@ class Event extends Model
             'recurrence_until' => 'date',
         ];
     }
+
+    // Query scopes
+
+    public function scopeUpcoming(Builder $query): void
+    {
+        $query->where('start_at', '>=', now());
+    }
+
+    public function scopePast(Builder $query): void
+    {
+        $query->where('end_at', '<', now());
+    }
+
+    public function scopeRecurring(Builder $query): void
+    {
+        $query->whereNotNull('recurrence_frequency');
+    }
+
+    // Relationships
 
     public function user(): BelongsTo
     {
