@@ -10,6 +10,9 @@ return new class extends Migration
 {
     public function up(): void
     {
+        if (DB::getDriverName() !== 'mysql') {
+            return;
+        }
         Schema::table('reminders', function (Blueprint $table) {
             $table->dropForeign('reminders_user_location_id_foreign');
 
@@ -52,6 +55,9 @@ return new class extends Migration
 
     public function down(): void
     {
+        if (DB::getDriverName() !== 'mysql') {
+            return;
+        }
         DB::statement("
             ALTER TABLE reminders
             DROP CHECK reminders_valid_type_configuration
