@@ -5,29 +5,48 @@ import { initializeCsrf, getCurrentUser } from '@/lib/auth';
 
 export default function Welcome() {
     const [message, setMessage] = useState('');
+    const [loading, setLoading] = useState(false);
 
-    async function testLogout() {
+    async function testRegistration() {
+        setLoading(true);
+        setMessage('');
+
         try {
             await initializeCsrf();
 
-            // First, check the authenticated user
+            // Register a new user
+            const response = await api.post('/register', {
+                name: 'LifeWeave Test User',
+                email: `test${Date.now()}@example.com`,
+                password: 'Password123!',
+                password_confirmation: 'Password123!',
+            });
+
+            console.log('Registration response:', response.data);
+
+            // Check authenticated user
             const user = await getCurrentUser();
 
-            console.log('Currently authenticated:', user);
+            console.log('Authenticated user:', user);
 
-            // Log out the user
-            const response = await api.post('/logout');
+            // Retrieve default categories and tags
+            const [categoriesResponse, tagsResponse] = await Promise.all([
+                api.get('/categories'),
+                api.get('/tags'),
+            ]);
 
-            setMessage(JSON.stringify(response.data, null, 2));
+            const result = {
+                registration: response.data.message,
+                authenticatedUser: user,
+                categories: categoriesResponse.data,
+                tags: tagsResponse.data,
+            };
 
-            // Verify that the session is no longer authenticated
-            try {
-                await getCurrentUser();
-                setMessage('Logout verification failed: User is still authenticated.');
-            } catch {
-                setMessage('Logout successful! User is no longer authenticated.');
-            }
+            setMessage(JSON.stringify(result, null, 2));
+
         } catch (error: any) {
+            console.error(error);
+
             setMessage(
                 JSON.stringify(
                     error.response?.data ?? error.message,
@@ -35,18 +54,22 @@ export default function Welcome() {
                     2
                 )
             );
+        } finally {
+            setLoading(false);
         }
     }
 
     return (
-        <div>
-            <h1>LifeWeave - Logout Test</h1>
+        <div style={{ padding: '30px' }}>
+            <h1>LifeWeave - Registration Test</h1>
 
-            <button onClick={testLogout}>
-                Test Logout
+            <button onClick={testRegistration} disabled={loading}>
+                {loading ? 'Testing...' : 'Test Registration'}
             </button>
 
-            <pre>{message}</pre>
+            <pre style={{ marginTop: '20px', whiteSpace: 'pre-wrap' }}>
+                {message}
+            </pre>
         </div>
     );
 }
