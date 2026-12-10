@@ -2,7 +2,7 @@
 
 namespace App\Models;
 
-
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -10,7 +10,6 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 class Task extends Model
 {
     protected $fillable = [
-        
         'category_id',
         'project_id',
         'goal_id',
@@ -30,6 +29,30 @@ class Task extends Model
             'due_date' => 'date',
         ];
     }
+
+    // Query scopes
+
+    public function scopePending(Builder $query): void
+    {
+        $query->where('status', 'pending');
+    }
+
+    public function scopeInProgress(Builder $query): void
+    {
+        $query->where('status', 'in_progress');
+    }
+
+    public function scopeCompleted(Builder $query): void
+    {
+        $query->where('status', 'completed');
+    }
+
+    public function scopeImportant(Builder $query): void
+    {
+        $query->whereIn('priority', ['high', 'urgent']);
+    }
+
+    // Relationships
 
     public function user(): BelongsTo
     {
@@ -61,4 +84,3 @@ class Task extends Model
         return $this->hasMany(Reminder::class);
     }
 }
-
