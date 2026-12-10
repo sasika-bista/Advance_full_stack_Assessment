@@ -3,8 +3,9 @@
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Api\AuthController;
-use App\Http\Controllers\Api\CategoryController;
 
+use App\Http\Controllers\Api\CategoryController;
+use App\Http\Controllers\Api\TagController;
 // Public routes
 
 Route::get('/health', function () {
@@ -31,4 +32,5 @@ Route::middleware('auth:sanctum')->group(function () {
     
     // Categories
     Route::apiResource('categories', CategoryController::class);
+    Route::apiResource('tags', TagController::class);
 });
