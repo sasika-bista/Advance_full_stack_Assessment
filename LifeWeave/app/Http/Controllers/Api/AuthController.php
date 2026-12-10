@@ -2,11 +2,11 @@
 
 namespace App\Http\Controllers\Api;
 
-
 use App\Http\Controllers\Controller;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\Rules\Password;
 
 class AuthController extends Controller
@@ -19,11 +19,34 @@ class AuthController extends Controller
             'password' => ['required', 'confirmed', Password::min(8)],
         ]);
 
-        $user = User::create([
-            'name' => $validated['name'],
-            'email' => $validated['email'],
-            'password' => $validated['password'],
-        ]);
+        $user = DB::transaction(function () use ($validated) {
+
+            // Create the user
+            $user = User::create([
+                'name' => $validated['name'],
+                'email' => $validated['email'],
+                'password' => $validated['password'],
+            ]);
+
+            // Create default categories
+            $user->categories()->createMany([
+                ['name' => 'Study'],
+                ['name' => 'Work'],
+                ['name' => 'Personal'],
+                ['name' => 'Health'],
+            ]);
+
+            // Create default journal tags
+            $user->tags()->createMany([
+                ['name' => 'Personal'],
+                ['name' => 'Ideas'],
+                ['name' => 'Memories'],
+                ['name' => 'Travel'],
+                ['name' => 'Reflection'],
+            ]);
+
+            return $user;
+        });
 
         Auth::login($user);
 
@@ -34,7 +57,6 @@ class AuthController extends Controller
             'user' => $user,
         ], 201);
     }
-
 
     public function login(Request $request)
     {
@@ -57,7 +79,6 @@ class AuthController extends Controller
         ]);
     }
 
-    
     public function logout(Request $request)
     {
         Auth::guard('web')->logout();
@@ -70,5 +91,4 @@ class AuthController extends Controller
             'message' => 'Logout successful.',
         ]);
     }
-
 }
