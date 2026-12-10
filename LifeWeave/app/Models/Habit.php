@@ -2,7 +2,7 @@
 
 namespace App\Models;
 
-
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -28,6 +28,25 @@ class Habit extends Model
         ];
     }
 
+    // QUERY SCOPES 
+
+    public function scopeActive(Builder $query): void
+    {
+        $query->where('status', 'active');
+    }
+
+    public function scopeArchived(Builder $query): void
+    {
+        $query->where('status', 'archived');
+    }
+
+    public function scopeStarted(Builder $query): void
+    {
+        $query->whereDate('start_date', '<=', today());
+    }
+    
+
+    // relations
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);
