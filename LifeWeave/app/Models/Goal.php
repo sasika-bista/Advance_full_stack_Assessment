@@ -11,7 +11,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 class Goal extends Model
 {
     protected $fillable = [
-        'user_id',
+        
         'title',
         'description',
         'start_date',

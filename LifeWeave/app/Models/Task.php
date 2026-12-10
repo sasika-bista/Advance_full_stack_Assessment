@@ -10,7 +10,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 class Task extends Model
 {
     protected $fillable = [
-        'user_id',
+        
         'category_id',
         'project_id',
         'goal_id',

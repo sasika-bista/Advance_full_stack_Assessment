@@ -10,7 +10,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 class Habit extends Model
 {
     protected $fillable = [
-        'user_id',
+        
         'title',
         'description',
         'frequency_days',

@@ -1,0 +1,17 @@
+[90m= [39m[
+    [32m"[39m[32mApp[39m\\[32mModels[39m\\[32mUser[39m[32m"[39m,
+    [32m"[39m[32mApp[39m\\[32mModels[39m\\[32mCategory[39m[32m"[39m,
+    [32m"[39m[32mApp[39m\\[32mModels[39m\\[32mTag[39m[32m"[39m,
+    [32m"[39m[32mApp[39m\\[32mModels[39m\\[32mGoal[39m[32m"[39m,
+    [32m"[39m[32mApp[39m\\[32mModels[39m\\[32mProject[39m[32m"[39m,
+    [32m"[39m[32mApp[39m\\[32mModels[39m\\[32mMilestone[39m[32m"[39m,
+    [32m"[39m[32mApp[39m\\[32mModels[39m\\[32mTask[39m[32m"[39m,
+    [32m"[39m[32mApp[39m\\[32mModels[39m\\[32mHabit[39m[32m"[39m,
+    [32m"[39m[32mApp[39m\\[32mModels[39m\\[32mHabitLog[39m[32m"[39m,
+    [32m"[39m[32mApp[39m\\[32mModels[39m\\[32mLocation[39m[32m"[39m,
+    [32m"[39m[32mApp[39m\\[32mModels[39m\\[32mUserLocation[39m[32m"[39m,
+    [32m"[39m[32mApp[39m\\[32mModels[39m\\[32mEvent[39m[32m"[39m,
+    [32m"[39m[32mApp[39m\\[32mModels[39m\\[32mEventOccurrence[39m[32m"[39m,
+    [32m"[39m[32mApp[39m\\[32mModels[39m\\[32mReminder[39m[32m"[39m,
+    [32m"[39m[32mApp[39m\\[32mModels[39m\\[32mJournalEntry[39m[32m"[39m,
+  ]
