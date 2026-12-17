@@ -6,6 +6,7 @@ use App\Http\Controllers\Api\AuthController;
 
 use App\Http\Controllers\Api\CategoryController;
 use App\Http\Controllers\Api\TagController;
+use App\Http\Controllers\Api\JournalEntryController;
 // Public routes
 
 Route::get('/health', function () {
@@ -33,4 +34,6 @@ Route::middleware('auth:sanctum')->group(function () {
     // Categories
     Route::apiResource('categories', CategoryController::class);
     Route::apiResource('tags', TagController::class);
+    // Journal Entries
+    Route::apiResource('journal-entries', JournalEntryController::class);
 });
