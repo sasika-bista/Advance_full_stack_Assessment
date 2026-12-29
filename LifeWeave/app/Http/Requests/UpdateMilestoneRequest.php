@@ -3,6 +3,7 @@
 namespace App\Http\Requests;
 
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Contracts\Validation\Validator;
 use Illuminate\Validation\Rule;
 
 class UpdateMilestoneRequest extends FormRequest
@@ -18,8 +19,6 @@ class UpdateMilestoneRequest extends FormRequest
             'goal_id' => [
                 'sometimes',
                 'nullable',
-                'required_without:project_id',
-                'prohibited_with:project_id',
                 'integer',
                 Rule::exists('goals', 'id')
                     ->where('user_id', $this->user()->id),
@@ -28,8 +27,6 @@ class UpdateMilestoneRequest extends FormRequest
             'project_id' => [
                 'sometimes',
                 'nullable',
-                'required_without:goal_id',
-                'prohibited_with:goal_id',
                 'integer',
                 Rule::exists('projects', 'id')
                     ->where('user_id', $this->user()->id),
@@ -60,5 +57,30 @@ class UpdateMilestoneRequest extends FormRequest
                 ]),
             ],
         ];
+    }
+
+    public function withValidator(Validator $validator): void
+    {
+        $validator->after(function (Validator $validator) {
+            $milestone = $this->route('milestone');
+
+            $goalId = $this->has('goal_id')
+                ? $this->input('goal_id')
+                : $milestone->goal_id;
+
+            $projectId = $this->has('project_id')
+                ? $this->input('project_id')
+                : $milestone->project_id;
+
+            $hasGoal = ! empty($goalId);
+            $hasProject = ! empty($projectId);
+
+            if ($hasGoal === $hasProject) {
+                $validator->errors()->add(
+                    'goal_id',
+                    'A milestone must belong to either a goal or a project, but not both.'
+                );
+            }
+        });
     }
 }
