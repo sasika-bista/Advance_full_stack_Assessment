@@ -15,6 +15,7 @@ use App\Http\Controllers\Api\HabitController;
 use App\Http\Controllers\Api\EventController;
 use App\Http\Controllers\Api\LocationController;
 use App\Http\Controllers\Api\UserLocationController;
+use App\Http\Controllers\Api\HabitLogController;
 
 // Public routes
 
@@ -61,4 +62,6 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::apiResource('locations', LocationController::class);
     // User Locations
     Route::apiResource('user-locations', UserLocationController::class);
+    // Habit Logs
+    Route::apiResource('habit-logs', HabitLogController::class);
 });
