@@ -13,6 +13,7 @@ use App\Http\Controllers\Api\MilestoneController;
 use App\Http\Controllers\Api\TaskController;
 use App\Http\Controllers\Api\HabitController;
 use App\Http\Controllers\Api\EventController;
+use App\Http\Controllers\Api\LocationController;
 // Public routes
 
 Route::get('/health', function () {
@@ -54,4 +55,6 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::apiResource('habits', HabitController::class);
     // Events
     Route::apiResource('events', EventController::class);
+    // Locations
+    Route::apiResource('locations', LocationController::class);
 });

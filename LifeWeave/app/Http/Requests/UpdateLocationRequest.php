@@ -14,30 +14,10 @@ class UpdateLocationRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'name' => [
+            'label' => [
                 'required',
                 'string',
-                'max:255',
-            ],
-
-            'address' => [
-                'required',
-                'string',
-                'max:500',
-            ],
-
-            'latitude' => [
-                'sometimes',
-                'nullable',
-                'numeric',
-                'between:-90,90',
-            ],
-
-            'longitude' => [
-                'sometimes',
-                'nullable',
-                'numeric',
-                'between:-180,180',
+                'max:100',
             ],
         ];
     }

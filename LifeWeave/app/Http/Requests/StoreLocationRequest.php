@@ -37,6 +37,11 @@ class StoreLocationRequest extends FormRequest
                 'numeric',
                 'between:-180,180',
             ],
+            'label' => [
+                'required',
+                'string',
+                'max:100',
+            ],
         ];
     }
 }
