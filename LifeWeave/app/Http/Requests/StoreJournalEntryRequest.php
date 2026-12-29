@@ -2,9 +2,8 @@
 
 namespace App\Http\Requests;
 
-use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
-
+use Illuminate\Validation\Rule;
 class StoreJournalEntryRequest extends FormRequest
 {
     /**
@@ -46,7 +45,7 @@ class StoreJournalEntryRequest extends FormRequest
                 'nullable',
                 'array',
             ],
-            'tasgs.*' => [
+            'tags.*' => [
                 'integer',
                 'distinct',
                 Rule::exists('tags','id')
