@@ -3,20 +3,21 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Location extends Model
 {
+    use HasFactory;
+
     protected $fillable = [
         'name',
         'address',
         'latitude',
         'longitude',
     ];
-
-    // Query scopes
 
     public function scopeWithCoordinates(Builder $query): void
     {
@@ -26,13 +27,9 @@ class Location extends Model
 
     public function scopeWithoutCoordinates(Builder $query): void
     {
-        $query->where(function (Builder $query) {
-            $query->whereNull('latitude')
-                ->orWhereNull('longitude');
-        });
+        $query->whereNull('latitude')
+            ->orWhereNull('longitude');
     }
-
-    // Relationships
 
     public function userLocations(): HasMany
     {

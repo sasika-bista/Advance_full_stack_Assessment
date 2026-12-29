@@ -3,12 +3,15 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Event extends Model
 {
+    use HasFactory;
+
     protected $fillable = [
         'user_location_id',
         'title',
@@ -32,8 +35,6 @@ class Event extends Model
         ];
     }
 
-    // Query scopes
-
     public function scopeUpcoming(Builder $query): void
     {
         $query->where('start_at', '>=', now());
@@ -49,8 +50,6 @@ class Event extends Model
         $query->whereNotNull('recurrence_frequency');
     }
 
-    // Relationships
-
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);
@@ -61,7 +60,7 @@ class Event extends Model
         return $this->belongsTo(UserLocation::class);
     }
 
-    public function occurrences(): HasMany
+    public function eventOccurrences(): HasMany
     {
         return $this->hasMany(EventOccurrence::class);
     }
