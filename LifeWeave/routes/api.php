@@ -10,6 +10,7 @@ use App\Http\Controllers\Api\JournalEntryController;
 use App\Http\Controllers\Api\GoalController;
 use App\Http\Controllers\Api\ProjectController;
 use App\Http\Controllers\Api\MilestoneController;
+use App\Http\Controllers\Api\TaskController;
 
 // Public routes
 
@@ -45,5 +46,7 @@ Route::middleware('auth:sanctum')->group(function () {
     // Projects
     Route::apiResource('projects', ProjectController::class);
     // Milestones
-Route::apiResource('milestones', MilestoneController::class);
+    Route::apiResource('milestones', MilestoneController::class);
+    // Tasks
+    Route::apiResource('tasks', TaskController::class);
 });
