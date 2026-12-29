@@ -8,6 +8,7 @@ use App\Http\Controllers\Api\CategoryController;
 use App\Http\Controllers\Api\TagController;
 use App\Http\Controllers\Api\JournalEntryController;
 use App\Http\Controllers\Api\GoalController;
+use App\Http\Controllers\Api\ProjectController;
 // Public routes
 
 Route::get('/health', function () {
@@ -39,4 +40,6 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::apiResource('journal-entries', JournalEntryController::class);
     // Goals
     Route::apiResource('goals', GoalController::class);
+    // Projects
+    Route::apiResource('projects', ProjectController::class);
 });
