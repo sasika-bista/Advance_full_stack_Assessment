@@ -11,6 +11,7 @@ use App\Http\Controllers\Api\GoalController;
 use App\Http\Controllers\Api\ProjectController;
 use App\Http\Controllers\Api\MilestoneController;
 use App\Http\Controllers\Api\TaskController;
+use App\Http\Controllers\Api\HabitController;
 
 // Public routes
 
@@ -49,4 +50,6 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::apiResource('milestones', MilestoneController::class);
     // Tasks
     Route::apiResource('tasks', TaskController::class);
+    //Habits
+    Route::apiResource('habits', HabitController::class);
 });
