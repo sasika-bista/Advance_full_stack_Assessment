@@ -14,6 +14,8 @@ use App\Http\Controllers\Api\TaskController;
 use App\Http\Controllers\Api\HabitController;
 use App\Http\Controllers\Api\EventController;
 use App\Http\Controllers\Api\LocationController;
+use App\Http\Controllers\Api\UserLocationController;
+
 // Public routes
 
 Route::get('/health', function () {
@@ -57,4 +59,6 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::apiResource('events', EventController::class);
     // Locations
     Route::apiResource('locations', LocationController::class);
+    // User Locations
+    Route::apiResource('user-locations', UserLocationController::class);
 });
