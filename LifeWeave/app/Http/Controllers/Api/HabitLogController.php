@@ -5,12 +5,10 @@ namespace App\Http\Controllers\Api;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\StoreHabitLogRequest;
 use App\Http\Requests\UpdateHabitLogRequest;
-use App\Models\Habit;
 use App\Models\HabitLog;
+use App\Services\HabitLogService;
 use Illuminate\Http\Request;
-use Illuminate\Support\Carbon;
-use Illuminate\Support\Facades\DB;
-use Illuminate\Validation\ValidationException;
+use Carbon\Carbon;
 
 class HabitLogController extends Controller
 {
@@ -28,51 +26,21 @@ class HabitLogController extends Controller
         ]);
     }
 
-    public function store(StoreHabitLogRequest $request)
-    {
+    public function store(
+        StoreHabitLogRequest $request,
+        HabitLogService $habitLogService
+    ) {
         $validated = $request->validated();
 
         $habit = $request->user()
             ->habits()
             ->findOrFail($validated['habit_id']);
 
-        $logDate = Carbon::parse($validated['log_date'])->toDateString();
-
-        if ($habit->status !== 'active') {
-            throw ValidationException::withMessages([
-                'habit_id' => 'Logs can only be created for active habits.',
-            ]);
-        }
-
-        if (
-            Carbon::parse($logDate)->lt($habit->start_date) ||
-            ($habit->end_date && Carbon::parse($logDate)->gt($habit->end_date))
-        ) {
-            throw ValidationException::withMessages([
-                'log_date' => 'The selected date is outside the habit schedule.',
-            ]);
-        }
-
-        $dayName = strtolower(Carbon::parse($logDate)->format('l'));
-
-        if (! in_array($dayName, $habit->frequency_days, true)) {
-            throw ValidationException::withMessages([
-                'log_date' => 'This habit is not scheduled for the selected day.',
-            ]);
-        }
-
-        if (Carbon::parse($logDate)->gt(now()->startOfDay())) {
-            throw ValidationException::withMessages([
-                'log_date' => 'You cannot record a habit log for a future date.',
-            ]);
-        }
-
-        $log = DB::transaction(function () use ($habit, $logDate, $validated) {
-            return $habit->habitLogs()->create([
-                'log_date' => $logDate,
-                'status' => $validated['status'],
-            ]);
-        });
+        $log = $habitLogService->createLog(
+            $habit,
+            Carbon::parse($validated['log_date'])->toDateString(),
+            $validated['status']
+        );
 
         return response()->json([
             'message' => 'Habit log created successfully.',
@@ -94,36 +62,36 @@ class HabitLogController extends Controller
 
     public function update(
         UpdateHabitLogRequest $request,
-        HabitLog $habitLog
+        HabitLog $habitLog,
+        HabitLogService $habitLogService
     ) {
         abort_unless(
             $habitLog->habit->user_id === $request->user()->id,
             404
         );
 
-        if ($habitLog->status === 'missed' &&
-            $request->validated('status') === 'completed') {
-            throw ValidationException::withMessages([
-                'status' => 'A missed habit log cannot be changed to completed.',
-            ]);
-        }
-
-        $habitLog->update($request->validated());
+        $updatedLog = $habitLogService->updateLog(
+            $habitLog,
+            $request->validated()
+        );
 
         return response()->json([
             'message' => 'Habit log updated successfully.',
-            'habit_log' => $habitLog->fresh()->load('habit'),
+            'habit_log' => $updatedLog->load('habit'),
         ]);
     }
 
-    public function destroy(Request $request, HabitLog $habitLog)
-    {
+    public function destroy(
+        Request $request,
+        HabitLog $habitLog,
+        HabitLogService $habitLogService
+    ) {
         abort_unless(
             $habitLog->habit->user_id === $request->user()->id,
             404
         );
 
-        $habitLog->delete();
+        $habitLogService->deleteLog($habitLog);
 
         return response()->json([
             'message' => 'Habit log deleted successfully.',

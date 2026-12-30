@@ -267,7 +267,8 @@ class HabitLogTest extends TestCase
                 'status' => 'missed',
             ]);
 
-        $response->assertStatus(500);
+        $response->assertUnprocessable()
+        ->assertJsonValidationErrors('log_date');
     }
 
     public function test_user_can_view_their_own_habit_log(): void
