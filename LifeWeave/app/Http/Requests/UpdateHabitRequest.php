@@ -16,6 +16,7 @@ class UpdateHabitRequest extends FormRequest
     {
         return [
             'title' => [
+                'sometimes',
                 'required',
                 'string',
                 'max:255',
