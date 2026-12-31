@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\StoreHabitRequest;
 use App\Http\Requests\UpdateHabitRequest;
 use App\Models\Habit;
+use App\Services\HabitStatisticsService;
 use Illuminate\Http\Request;
 
 class HabitController extends Controller
@@ -75,6 +76,27 @@ class HabitController extends Controller
 
         return response()->json([
             'message' => 'Habit and its logs deleted successfully.',
+        ]);
+    }
+
+    /**
+     * Retrieve statistics for a habit.
+     */
+    public function statistics(
+        Request $request,
+        Habit $habit,
+        HabitStatisticsService $statisticsService
+    ) {
+        abort_unless(
+            $habit->user_id === $request->user()->id,
+            404
+        );
+
+        $statistics = $statisticsService->getStatistics($habit);
+
+        return response()->json([
+            'message' => 'Habit statistics retrieved successfully.',
+            'statistics' => $statistics,
         ]);
     }
 }

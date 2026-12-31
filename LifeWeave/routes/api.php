@@ -56,6 +56,11 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::apiResource('tasks', TaskController::class);
     //Habits
     Route::apiResource('habits', HabitController::class);
+    // Habits
+    Route::get(
+        '/habits/{habit}/statistics',
+        [HabitController::class, 'statistics']
+    );
     // Events
     Route::apiResource('events', EventController::class);
     // Locations
