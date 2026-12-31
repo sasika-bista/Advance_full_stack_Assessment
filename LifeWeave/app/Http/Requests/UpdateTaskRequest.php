@@ -54,6 +54,7 @@ class UpdateTaskRequest extends FormRequest
             ],
 
             'title' => [
+                'sometimes',
                 'required',
                 'string',
                 'max:255',

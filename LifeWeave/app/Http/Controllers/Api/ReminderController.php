@@ -6,8 +6,8 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\StoreReminderRequest;
 use App\Http\Requests\UpdateReminderRequest;
 use App\Models\Reminder;
+use App\Services\ReminderService;
 use Illuminate\Http\Request;
-use Illuminate\Validation\ValidationException;
 
 class ReminderController extends Controller
 {
@@ -25,32 +25,20 @@ class ReminderController extends Controller
         ]);
     }
 
-    public function store(StoreReminderRequest $request)
-    {
+    public function store(
+        StoreReminderRequest $request,
+        ReminderService $reminderService
+    ) {
         $validated = $request->validated();
 
         $task = $request->user()
             ->tasks()
             ->findOrFail($validated['task_id']);
 
-        // Time reminders require a task due date.
-        if (
-            $validated['type'] === 'time' &&
-            ! $task->due_date
-        ) {
-            throw ValidationException::withMessages([
-                'task_id' => 'Time reminders require a task with a due date.',
-            ]);
-        }
-
-        $reminder = $task->reminders()->create([
-            'type' => $validated['type'],
-            'trigger_mode' => $validated['trigger_mode'] ?? null,
-            'trigger_at' => $validated['trigger_at'] ?? null,
-            'offset_minutes' => $validated['offset_minutes'] ?? null,
-            'user_location_id' => $validated['user_location_id'] ?? null,
-            'is_active' => $validated['is_active'] ?? true,
-        ]);
+        $reminder = $reminderService->createReminder(
+            $task,
+            $validated
+        );
 
         return response()->json([
             'message' => 'Reminder created successfully.',
@@ -78,32 +66,39 @@ class ReminderController extends Controller
 
     public function update(
         UpdateReminderRequest $request,
-        Reminder $reminder
+        Reminder $reminder,
+        ReminderService $reminderService
     ) {
         abort_unless(
             $reminder->task->user_id === $request->user()->id,
             404
         );
 
-        $reminder->update($request->validated());
+        $updatedReminder = $reminderService->updateReminder(
+            $reminder,
+            $request->validated()
+        );
 
         return response()->json([
             'message' => 'Reminder status updated successfully.',
-            'reminder' => $reminder->fresh()->load([
+            'reminder' => $updatedReminder->load([
                 'task',
                 'userLocation.location',
             ]),
         ]);
     }
 
-    public function destroy(Request $request, Reminder $reminder)
-    {
+    public function destroy(
+        Request $request,
+        Reminder $reminder,
+        ReminderService $reminderService
+    ) {
         abort_unless(
             $reminder->task->user_id === $request->user()->id,
             404
         );
 
-        $reminder->delete();
+        $reminderService->deleteReminder($reminder);
 
         return response()->json([
             'message' => 'Reminder deleted successfully.',
